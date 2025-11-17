@@ -3,7 +3,7 @@ import gradio as gr
 from groq import Groq
 
 # Initialize Groq client
-client = Groq(client = Groq(api_key=os.environ["GROQ_API_KEY"])
+client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
 
 # System prompt initialization
