@@ -3,7 +3,7 @@ from groq import Groq
 
 # Initialize Groq client
 client = Groq(
-    api_key="YOUR_API_KEY",   # Replace with your key
+    api_key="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",   # Replace with your key
 )
 
 # System prompt initialization
