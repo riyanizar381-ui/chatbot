@@ -1,9 +1,8 @@
+import os
 import gradio as gr
 from groq import Groq
 
-client = Groq(
-    api_key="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",
-)
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def initialize_messages():
     return [{
