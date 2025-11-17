@@ -91,6 +91,7 @@ iface = gr.ChatInterface(
         "Best skills to learn for a high-paying job",
         "How do I prepare for an HR interview?"
     ],
+        css=custom_css
 )
 
 iface.launch()
