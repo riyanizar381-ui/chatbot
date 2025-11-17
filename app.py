@@ -1,10 +1,8 @@
-import os
 import gradio as gr
 from groq import Groq
 
 # Initialize Groq client
-client = Groq(api_key=os.environ["GROQ_API_KEY"])
-
+client = Groq(api_key="YOUR_GROQ_API_KEY")   # Replace with your actual key
 
 # System prompt initialization
 def initialize_messages():
@@ -21,7 +19,6 @@ def initialize_messages():
 
 # Store system prompt and conversation history
 messages_prmt = initialize_messages()
-print(type(messages_prmt))
 
 # Main bot function
 def customLLMBot(user_input, history):
@@ -44,10 +41,10 @@ def customLLMBot(user_input, history):
     return LLM_reply
 
 # Gradio Interface
-iface = gradio.ChatInterface(
+iface = gr.ChatInterface(
     fn=customLLMBot,
-    chatbot=gradio.Chatbot(height=300),
-    textbox=gradio.Textbox(
+    chatbot=gr.Chatbot(height=300),
+    textbox=gr.Textbox(
         placeholder="Ask me anything about your career or job preparation"
     ),
     title="Career Mentor ChatBot",
@@ -63,4 +60,4 @@ iface = gradio.ChatInterface(
 )
 
 # Launch application
-iface.launch(share=True)
+iface.launch()
