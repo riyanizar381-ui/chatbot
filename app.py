@@ -29,6 +29,54 @@ def customLLMBot(user_input, history):
     LLM_reply = response.choices[0].message.content
     messages_prmt.append({"role": "assistant", "content": LLM_reply})
     return LLM_reply
+    import gradio as gr
+
+custom_css = """
+body {
+    background-image: url('https://i.ibb.co/5L1bP0y/cooking-background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.gradio-container {
+    background: transparent !important;
+}
+
+/* Chatbot box */
+#chatbot {
+    border: 3px solid black;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Textbox */
+#textbox {
+    border: 3px solid black !important;
+    background-color: #fff5e6 !important;
+}
+
+/* Line separator */
+.line {
+    width: 100%;
+    height: 4px;
+    background-color: #ff6f3c;
+    margin: 10px 0;
+    border-radius: 3px;
+}
+
+/* Style example buttons */
+.gradio-container .example {
+    border: 2px solid black !important;
+    background-color: #ffbd59 !important;
+    color: black !important;
+    padding: 8px !important;
+    font-weight: bold !important;
+    border-radius: 10px !important;
+}
+"""
+
+
 
 iface = gr.ChatInterface(
     fn=customLLMBot,
